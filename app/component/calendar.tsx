@@ -20,7 +20,10 @@ export interface dateCell{
     displayDate : string,
     date? : Date,
     detials : Array<string>,
-    dataList : Array<dataBlock>
+    dataList : Array<dataBlock>,
+    target? : string,
+    targetColor? : string,
+    targetExercise? : Array<string>
 }
 
 function displayClick(){
@@ -57,7 +60,6 @@ export default async function Calendar(){
         dateArray.push(cell)
     }
     const data = await readData();
-    let arr : Array<dataBlock> = [];
     //let [selected,setSelected] = useState(now.getDate()+firstDay-1)
 
     for(let i=0;i<data.length;i++){
@@ -65,16 +67,26 @@ export default async function Calendar(){
         if(d.getMonth()==nowMonth){
             let dayPos = d.getDate()+firstDay-1;
             let entry = stringSplit(data[i][1])
-            let muscletag = tagEntry(entry.name)
-            let block : dataBlock = {
-                id:data[i][0],
-                time:data[i][0],
-                data:data[i][1],
-                displayText:[],
-                tag:groupNames[muscletag],
-                tagColor:tagColors[muscletag]
+            if(entry.name!="TARGET"){
+                let muscletag = tagEntry(entry.name)
+                let block : dataBlock = {
+                    id:data[i][0],
+                    time:data[i][0],
+                    data:data[i][1],
+                    displayText:[],
+                    tag:groupNames[muscletag],
+                    tagColor:tagColors[muscletag]
+                }
+                dateArray[dayPos].dataList.push(block);
+            }else{
+                dateArray[dayPos].target = entry.tag;
+                if(entry.tag){
+                    dateArray[dayPos].targetColor = tagColors[groupNames.indexOf(entry.tag)];
+                }
+                if(entry.targetExercise){
+                    dateArray[dayPos].targetExercise = entry.targetExercise;
+                }
             }
-            dateArray[dayPos].dataList.push(block)
         }
     }
     

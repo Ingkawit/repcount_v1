@@ -3,6 +3,7 @@ export interface Entry{
     name : string;
     props : Array<number>;
     tag? : string;
+    targetExercise? : Array<string>;
 }
 export const exerciseKey = Object.keys(exercises);
 const key = [
@@ -18,6 +19,12 @@ export function stringSplit(str:string,){
     let entry : Entry = {name:"",props:[]};
     let main = arr[0];
     entry.name = main;
+    if(main=="TARGET"){
+        entry.props = [];
+        entry.tag = arr[1];
+        if(arr[2]) entry.targetExercise = arr[2].replace(/^\(|\)$/g, "").split(/\s*,\s*/);
+        return entry;
+    }
     for(let i=1;i<arr.length;i++){
         if(/[a-z]/i.test(arr[i])){
             let p = arr[i].split("-")
